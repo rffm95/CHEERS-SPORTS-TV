@@ -61,7 +61,6 @@
   'pub12-silk-spice':['SILK & SPICE / TINTO OU BRANCO','DOIS VINHOS. UM BRINDE À ALTURA.','ESCOLHE O TEU VINHO.','22€ por garrafa'],
   'pub13-jack-blackberry':['JACK DANIEL’S BLACKBERRY','DESCOBRE O LADO BLACKBERRY.','PEDE NO BALCÃO.','Shot 2,50€ · Dose 7€'],
   'pub10-shots-da-casa':['SHOTS DA CASA / VODKA + MARACUJÁ','BOA NOITE COMEÇA COM SHOTS.','PEDE O PACK NO BALCÃO.','6 shots da casa · 10€'],
-  'pub11-regua-heineken':['RÉGUA HEINEKEN','5 FINOS HEINEKEN · 7,50 €','PEDE UMA RÉGUA.','Pede no balcão.'],
   '1000087629':['MOSKOVSKAYA + RED BULL','A MESA TODA NO MESMO BRINDE.','PEDE A GARRAFA.','Moskovskaya + 6 Red Bull'],
   '1000087630':['BELVEDERE / 6 LITROS','UMA NOITE EM GRANDE.','FALA COM A EQUIPA.','Para celebrar em grande.'],
   '1000087631':['FRAGA DA PENA','HÁ VITÓRIAS QUE PEDEM BOLHAS.','PEDE NO BALCÃO.','Espumante para brindar.'],
@@ -85,7 +84,10 @@
   '1000091337':['GIN / NORDÉS','UMA LUFADA DE BOM GOSTO.','PEDE O TEU GIN.','Uva · Louro · Tónica Mediterranean'],
   '1000091338':['GIN / GIN MARE','O MEDITERRÂNEO À TUA MESA.','PEDE O TEU GIN.','Manjericão · Tónica 1724'],
   '1000091339':['GIN / HENDRICK’S','ESTRANHAMENTE IRRESISTÍVEL.','PEDE O TEU GIN.','Pepino · Tónica Fever-Tree Indian'],
-  '1000091340':['COCKTAIL / MOJITO MARACUJÁ','FRESCURA COM PAIXÃO.','PEDE NO BALCÃO.','Rum · Hortelã · Lima · Maracujá']
+  '1000091340':['COCKTAIL / MOJITO MARACUJÁ','FRESCURA COM PAIXÃO.','PEDE NO BALCÃO.','Rum · Hortelã · Lima · Maracujá'],
+  '1000094190':['CERVEJA / GUINNESS','O VAR CONFIRMA. É GUINNESS.','PEDE UMA GUINNESS.','Já à pressão no Cheers.'],
+  '1000094191':['CERVEJA / GUINNESS','IRLANDA, SEM ESCALAS.','PEDE UMA GUINNESS.','À pressão, aqui em Viseu.'],
+  '1000094192':['CERVEJA / GUINNESS','BELO BIGODE? É GUINNESS.','PEDE UMA GUINNESS.','Já à pressão no Cheers.']
  };
  function salesMessage(src,index){var file=src.split('/').pop().split('?')[0].replace(/\.jpg$/i,'').replace(/\.(png|jpe?g|webp|svg)$/i,'');var message=adMessages[file]||salesMessages[index%salesMessages.length];['sales-kicker','sales-title','sales-action','sales-detail'].forEach(function(id,i){var node=el(id);if(node)node.textContent=message[i];});var progress=el('poster-progress');if(progress){progress.classList.remove('running');requestAnimationFrame(function(){requestAnimationFrame(function(){progress.classList.add('running');});});}}
  function loadImage(src){return new Promise(function(resolve,reject){var image=new Image();var timer=setTimeout(function(){image.onload=null;image.onerror=null;reject(Error('Image timeout'));},12000);image.onload=function(){image.onload=null;image.onerror=null;function ready(){clearTimeout(timer);resolve(image);}if(typeof image.decode==='function')image.decode().then(ready,function(){clearTimeout(timer);reject(Error('Image decode failed'));});else ready();};image.onerror=function(){clearTimeout(timer);reject(Error('Image unavailable'));};image.src=src;});}
