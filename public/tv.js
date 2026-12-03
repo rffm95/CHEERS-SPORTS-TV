@@ -87,7 +87,8 @@
   '1000091340':['COCKTAIL / MOJITO MARACUJÁ','FRESCURA COM PAIXÃO.','PEDE NO BALCÃO.','Rum · Hortelã · Lima · Maracujá'],
   '1000094190':['CERVEJA / GUINNESS','O VAR CONFIRMA. É GUINNESS.','PEDE UMA GUINNESS.','Já à pressão no Cheers.'],
   '1000094191':['CERVEJA / GUINNESS','IRLANDA, SEM ESCALAS.','PEDE UMA GUINNESS.','À pressão, aqui em Viseu.'],
-  '1000094192':['CERVEJA / GUINNESS','BELO BIGODE? É GUINNESS.','PEDE UMA GUINNESS.','Já à pressão no Cheers.']
+  '1000094192':['CERVEJA / GUINNESS','BELO BIGODE? É GUINNESS.','PEDE UMA GUINNESS.','Já à pressão no Cheers.'],
+  '1000094193':['CERVEJA / GUINNESS','ISTO É QUE É TER PINTA.','PEDE UMA GUINNESS.','À pressão, aqui no Cheers.']
  };
  function salesMessage(src,index){var file=src.split('/').pop().split('?')[0].replace(/\.jpg$/i,'').replace(/\.(png|jpe?g|webp|svg)$/i,'');var message=adMessages[file]||salesMessages[index%salesMessages.length];['sales-kicker','sales-title','sales-action','sales-detail'].forEach(function(id,i){var node=el(id);if(node)node.textContent=message[i];});var progress=el('poster-progress');if(progress){progress.classList.remove('running');requestAnimationFrame(function(){requestAnimationFrame(function(){progress.classList.add('running');});});}}
  function loadImage(src){return new Promise(function(resolve,reject){var image=new Image();var timer=setTimeout(function(){image.onload=null;image.onerror=null;reject(Error('Image timeout'));},12000);image.onload=function(){image.onload=null;image.onerror=null;function ready(){clearTimeout(timer);resolve(image);}if(typeof image.decode==='function')image.decode().then(ready,function(){clearTimeout(timer);reject(Error('Image decode failed'));});else ready();};image.onerror=function(){clearTimeout(timer);reject(Error('Image unavailable'));};image.src=src;});}
