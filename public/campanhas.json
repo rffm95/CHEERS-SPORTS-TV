@@ -1,0 +1,6 @@
+{
+  "nota": "Enquanto uma campanha estiver ativa (entre 'de' e 'ate'), a TV mostra só as imagens de public/ads cujo nome começa pelo prefixo. Fora desse período essas imagens ficam escondidas e voltam as habituais. Horas em UTC (= hora de Portugal no inverno).",
+  "campanhas": [
+    {"nome": "Ano Novo 2027", "prefixo": "ano-novo-", "de": "2026-12-31T00:00:00Z", "ate": "2027-01-02T17:00:00Z"}
+  ]
+}

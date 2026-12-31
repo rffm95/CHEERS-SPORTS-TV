@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Republica depois do fim da campanha de Ano Novo (2 jan 17:00 Lisboa) para voltarem as imagens habituais.
+    - cron: '5 17 2 1 *'
+    - cron: '35 18 2 1 *'
 permissions:
   contents: read
   pages: write

@@ -1,4 +1,7 @@
-import { readdir, writeFile, copyFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+// Temporary campaigns (public/campanhas.json): while one is active only its images play; outside its dates they stay hidden.
+export function campaignAds(names,campaigns=[],now=Date.now()){const prefixes=campaigns.map(c=>String(c.prefixo||'')).filter(Boolean);const active=campaigns.filter(c=>c.prefixo&&now>=Date.parse(c.de)&&now<Date.parse(c.ate)).map(c=>c.prefixo);if(active.length){const only=names.filter(n=>active.some(p=>n.startsWith(p)));if(only.length)return only;}return names.filter(n=>!prefixes.some(p=>n.startsWith(p)));}
+async function readCampaigns(root){try{return JSON.parse(await readFile(new URL('campanhas.json',root),'utf8')).campanhas||[];}catch{return [];}}
 export function naturalAds(names) {return names.filter(n=>/\.(png|jpe?g|webp|svg)$/i.test(n)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));}
-export async function buildAds(root=new URL('../public/',import.meta.url)) {const names=naturalAds(await readdir(new URL('ads/',root)));await writeFile(new URL('ads-manifest.json',root),JSON.stringify({version:Date.now(),ads:names.map(n=>'/ads/'+encodeURIComponent(n))}));return names;}
+export async function buildAds(root=new URL('../public/',import.meta.url)) {const names=campaignAds(naturalAds(await readdir(new URL('ads/',root))),await readCampaigns(root));await writeFile(new URL('ads-manifest.json',root),JSON.stringify({version:Date.now(),ads:names.map(n=>'/ads/'+encodeURIComponent(n))}));return names;}
 if(process.argv[1]===new URL(import.meta.url).pathname) {console.log('Ads:',(await buildAds()).length);await copyFile(new URL('../app/globals.css',import.meta.url),new URL('../public/tv.css',import.meta.url));}

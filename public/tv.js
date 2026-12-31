@@ -58,6 +58,10 @@
   ['O JOGO É AQUI','O BRINDE TAMBÉM.','PEDE NO BALCÃO.','Cocktails · Gin · Cerveja']
  ];
  var adMessages={
+  'ano-novo-1-espumantes':['PASSAGEM DE ANO','BRINDA A 2027 NO CHEERS.','PEDE A TUA GARRAFA.','Espumante e champanhe'],
+  'ano-novo-2-jack-daniels':['WHISKEY / JACK DANIEL’S','FELIZ 2027!','PEDE NO BALCÃO.','Um brinde ao novo ano.'],
+  'ano-novo-3-heineken':['CERVEJA / HEINEKEN','BOM 2027!','PEDE UMA HEINEKEN.','Fresquinha, aqui no Cheers.'],
+  'ano-novo-4-absolut':['VODKA / ABSOLUT + RED BULL','BOM ANO 2027!','PEDE NO BALCÃO.','Absolut · Red Bull · Gelo'],
   'pub12-silk-spice':['SILK & SPICE / TINTO OU BRANCO','DOIS VINHOS. UM BRINDE À ALTURA.','ESCOLHE O TEU VINHO.','22€ por garrafa'],
   'pub13-jack-blackberry':['JACK DANIEL’S BLACKBERRY','DESCOBRE O LADO BLACKBERRY.','PEDE NO BALCÃO.','Shot 2,50€ · Dose 7€'],
   'pub10-shots-da-casa':['SHOTS DA CASA / VODKA + MARACUJÁ','BOA NOITE COMEÇA COM SHOTS.','PEDE O PACK NO BALCÃO.','6 shots da casa · 10€'],
